@@ -71,6 +71,6 @@ Seven projects from the Metis Data Science and Machine Learning Bootcamp, 2022:
 2. [IMDb TV ratings](https://github.com/Krystkowiakk/IMDB-TV-Rating-Predictor): regression
 3. **Board game market**: business analysis and dashboards
 4. [Heart disease classification](https://github.com/Krystkowiakk/Heart-Disease-Patients-Classification): classification
-5. [Tango lyrics NLP](https://github.com/Krystkowiakk/Argentinian-Tango-Lyrics-Sentiment-Topics-NLP): natural language processing
+5. [Tango lyrics NLP](https://github.com/Krystkowiakk/Tango-Lyrics-NLP): natural language processing
 6. [Plastic or glass](https://github.com/Krystkowiakk/Plastic-or-Glass---Image-Classification-with-Deep-Learning): deep learning
 7. [Heart disease web app](https://github.com/Krystkowiakk/Heart-Disease-Patients-Classification-with-a-Web-App): data engineering and a web app
