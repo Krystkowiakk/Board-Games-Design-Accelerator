@@ -3,16 +3,16 @@
 ![Board game pieces: hexagon tiles, cards and patterned tiles](cover.jpg)
 
 **Which mechanics and themes go with better-rated board games once complexity is accounted for, and which
-well-rated combinations do few games use yet? Campaigns, end-game bonuses and variable set-ups rate higher at the
-same weight; animal themes with solo play or tableau building, and World War II on hexagon grids, are rated well
-and still rare.**
+well-rated combinations do few games use yet? Campaigns, end-game bonuses and variable set-ups rate higher than
+games of the same complexity. Animal themes with solo play or tableau building, and World War II on hexagon grids,
+are rated well and still rare.**
 
 Metis project 3 of 7 · business analysis · pandas, matplotlib, Tableau
 
 ## The question
 
-A designer starting a new game chooses its mechanics and its theme. BoardGameGeek's players rate heavier games
-higher, so a fair comparison holds complexity fixed.
+A designer starting a new game chooses its mechanics and its theme. BoardGameGeek's players rate heavier, more
+complex games higher, so a fair comparison is between games of the same complexity.
 
 ## Data and method
 
@@ -37,8 +37,9 @@ higher, so a fair comparison holds complexity fixed.
   complexity predicts.
 - **Themes matter less than mechanics:** World War II rates 0.29 higher; video games, zombies, industry and pirates
   0.14 to 0.19 lower.
-- **The gaps:** animal themes with solo play, end-game bonuses, variable set-ups or tableau building (10 to 23
-  games each, Wingspan among them), and World War II on hexagon grids (24 games, Memoir '44 among them).
+- **The gaps,** pairings that rate well but few games use yet: animal themes with solo play, end-game bonuses,
+  variable set-ups or tableau building (10 to 23 games each, Wingspan among them), and World War II on hexagon grids
+  (24 games, Memoir '44 among them).
 
 ![Mechanic and theme pairings: how many games, how well rated](figures/map.png)
 
