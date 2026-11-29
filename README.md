@@ -1,42 +1,75 @@
-# Board Games Design Accelerator
-###### METIS Data Science and Machine Learning Bootcamp 2022 by Krystian Krystkowiak
-###### project/month(3/7) focus: BUSINESS/EDA
-#### Dashboard [Tableau](https://public.tableau.com/views/Metis-Project-3-Business-on-BGG/Dashboard4_1?:language=en-GB&:display_count=n&:origin=viz_share_link)
-#### Presentation [GitHub](https://github.com/Krystkowiakk/Board-Games-Design-Accelerator/blob/f732eab3f9e0b51cd780f49bed0d67d01a78e181/Project%20Presentation/Krystkowiak_Krystian_Project_3_Business_on_BGG.pdf)
+# Board game market
 
-ABSTRACT
+![Board game pieces: hexagon tiles, cards and patterned tiles](cover.jpg)
 
-- Scraped BGG data for visualisation and analysis to identify the most in-demand features for board games, providing valuable insights for game designers and industry professionals.
-- In this project, we used data analysis and visualization to uncover the secrets of the board game market and help game designers create winning games. By scraping and analyzing data from the ultimate resource for all things board games, Board Game Geek, and creating interactive visualizations with Google Sheets and Tableau, we were able to identify the most in-demand features and trends in the market. These insights will help game designers create bestselling games faster and with reduced financial risk.
+**Which mechanics and themes go with better-rated board games once complexity is accounted for, and which
+well-rated combinations do few games use yet? Campaigns, end-game bonuses and variable set-ups rate higher at the
+same weight; animal themes with solo play or tableau building, and World War II on hexagon grids, are rated well
+and still rare.**
 
-DESIGN
+Metis project 3 of 7 · business analysis · pandas, matplotlib, Tableau
 
-The global board game market has experienced significant growth in recent years, particularly due to the impact of Covid-19 and related lockdowns. In 2021, the market was valued at USD 13.75 billion, and it is expected to reach a value of USD 30.93 billion by 2028.
+## The question
 
-In this project, I analyze data from the Board Game Geek (BGG) website to understand the factors that contribute to the success of highly-ranked board games. I identify the most in-demand mechanics and themes and explore how these features impact a game's rating and popularity. By understanding these trends, I aim to provide valuable insights for board game designers and publishers looking to streamline their design process and increase their chances of success in the market.
+A designer starting a new game chooses its mechanics and its theme. BoardGameGeek's players rate heavier games
+higher, so a fair comparison holds complexity fixed.
 
-DATA
+## Data and method
 
-The data surce for this project is Board Game Geek (BGG) website, the most popular source of board game information on the internet (https://boardgamegeek.com/browse/boardgame).
-I used scraped dataset from Kaggle: https://www.kaggle.com/datasets/jvanelteren/boardgamegeek-reviews?select=games_detailed_info.csv
+| | |
+|---|---|
+| Data | 4,018 BoardGameGeek games published from 2000 to 2021, each with at least 500 ratings: a Kaggle dataset from 2021, shared by Macalester College |
+| Complexity | the players' complexity rating, from 1 (light) to 5 (heavy) |
+| Adjusted rating | a game's real rating minus the rating a linear model expects from its complexity and year |
+| Mechanics and themes | the 57 mechanics and 33 themes that at least 60 games use, by average adjusted rating |
+| Opportunity map | 715 pairings of a common mechanic and a common theme; small groups are pulled toward zero, so a few lucky games can't top the list |
 
-The dataset includes information on 1822 board games, with 17 features for each game, including: name, BGG rating, themes, number of players, play time, complexity rating, and mechanic. The data has been filtered to include only games with at least 1000 rating votes and 100 complexity votes.
+## Results
 
-ALGORITHMS
+![Mechanics at the same complexity](figures/mechanics.png)
 
-- Data preprocessing: Filtering and cleaning data, converting categorical features to binary dummy variables
-- Feature engineering: Creating new features (number of mechanics, words in the title, desired)
-- Data visualization: Creating interactive bar plots of categories and mechanics based on BGG rating, creating Tableau visualizations
+- **Complexity sets half the rating.** The lightest games average 6.47 and the heaviest 7.73; complexity and year
+  explain 49% of the differences.
+- **At the same complexity,** scenario and campaign games rate 0.42 higher, and end-game bonuses, hexagon grids,
+  variable set-ups and income about 0.3 higher. Trading, roll-and-move, commodity speculation and
+  pick-up-and-deliver rate lower.
+- **Worker placement looks strong only because it is heavy:** its games average 7.33, 0.08 below what their
+  complexity predicts.
+- **Themes matter less than mechanics:** World War II rates 0.29 higher; video games, zombies, industry and pirates
+  0.14 to 0.19 lower.
+- **The gaps:** animal themes with solo play, end-game bonuses, variable set-ups or tableau building (10 to 23
+  games each, Wingspan among them), and World War II on hexagon grids (24 games, Memoir '44 among them).
 
-TOOLS
+![Mechanic and theme pairings: how many games, how well rated](figures/map.png)
 
-- Google Sheets: Used for exploratory data analysis and visualization
-- Tableau: Used for creating interactive visualizations of the data
+## Files
 
-COMMUNICATION
+- [analysis.ipynb](analysis.ipynb): the analysis, with its outputs
+- [get_data.py](get_data.py): downloads the data, standard library only
+- [slides.pdf](slides.pdf): the presentation
+- [figures/](figures): the charts
+- [Interactive dashboard](https://public.tableau.com/views/Metis-Project-3-Business-on-BGG/Dashboard4_1) on Tableau
+  Public: ratings by mechanic and category
 
-In this project, I presented the findings through slides and visualizations created using Google Sheets and Tableau.
+## Run it
 
-![Board Games Design Accelerator](files/cover.jpg)
+```bash
+pip install -r requirements.txt
+python get_data.py                  # 8 MB into data/
+jupyter nbconvert --to notebook --execute --inplace analysis.ipynb
+```
 
+Data: BoardGameGeek, through a Kaggle dataset last updated in 2021, as shared by
+[Macalester College](https://mac-stat.github.io/data/boardgamegeeks_codebook.html).
 
+## Metis projects
+
+Seven projects from the Metis Data Science and Machine Learning Bootcamp, 2022:
+
+1. [MTA advertising](https://github.com/Krystkowiakk/Top-10-Stations-for-MTA-Advertising): exploratory data analysis
+2. [IMDb TV ratings](https://github.com/Krystkowiakk/IMDB-TV-Rating-Predictor): regression
+3. **Board game market**: business analysis and dashboards
+4. [Heart disease classification](https://github.com/Krystkowiakk/Heart-Disease-Patients-Classification): classification
+5. [Tango lyrics NLP](https://github.com/Krystkowiakk/Argentinian-Tango-Lyrics-Sentiment-Topics-NLP): natural language processing
+6. [Plastic or glass](https://github.com/Krystkowiakk/Plastic-or-Glass---Image-Classification-with-Deep-Learning): deep learning
+7. [Heart disease web app](https://github.com/Krystkowiakk/Heart-Disease-Patients-Classification-with-a-Web-App): data engineering and a web app
